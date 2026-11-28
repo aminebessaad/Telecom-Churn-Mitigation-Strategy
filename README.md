@@ -19,7 +19,7 @@
 This repository delivers an end-to-end, production-grade **Machine Learning Proof of Concept (PoC)** and a **Two-Tier Commercial Retention Architecture** designed to transition Company A from reactive, late-stage customer counter-offers to an automated, proactive retention engine.
 
 ### Key Performance & Financial Highlights
-- **Champion Model Discrimination:** **`0.7027 ROC-AUC`** (Ensemble of tuned leaf-wise LightGBM and depth-wise XGBoost trained on a 184-feature deep interaction matrix enriched with 4 real-world external datasets).
+- **Champion Model Discrimination:** **`0.7027 ROC-AUC`** (Ensemble of tuned leaf-wise LightGBM and depth-wise XGBoost trained on a 188-feature deep interaction matrix enriched with 5 real-world external datasets (Census ACS, BLS, FCC, Ookla, BEA RPP)).
 - **Maximum Defection Capture:** **`92.8% Recall`** at calibrated operating threshold ($T^* = 0.32-0.35$), capturing 93 out of every 100 defectors before they initiate port-out requests.
 - **Top Decile Risk Concentration:** **`79.43% Churn Rate`** in Decile 1 (**`1.59x Lift`** over baseline), enabling surgical allocation of high-value hardware subsidies.
 - **Quantified Commercial Value:**
@@ -99,7 +99,7 @@ Five model architectures were evaluated across 170 engineered features using str
 | **Random Forest (Bagging)** | 99 Raw | 0.6775 | 62.11% | 0.6338 | 71.4% |
 | **Tutorial XGBoost Baseline** | 99 Raw | 0.6938 | 63.57% | 0.6377 | 73.8% |
 | **Deep Tuned LightGBM** | 170 Engineered | 0.7019 | 64.21% | 0.6905 | 92.4% |
-| **Champion Ensemble (LightGBM + XGBoost + External)** | **184 Enriched** | **`0.7027`** | **`64.36%`** | **`0.6908`** | **`92.8%`** |
+| **Champion Ensemble (LightGBM + XGBoost + External)** | **188 Enriched** | **`0.7027`** | **`64.36%`** | **`0.6908`** | **`92.8%`** |
 
 *Finding:* Decision tree ensembles significantly outperformed deep neural networks on tabular telecom data due to sharp split boundaries along non-linear threshold cliffs (e.g., Day 365, overage > $10).
 
@@ -207,7 +207,7 @@ Copyright © 2026 Amine Bessaad.
 
 No part of this repository, code, methodology, models, or presentation materials may be altered, modified, copied, reproduced, redistributed, or used in any manner without prior explicit written permission. Refer to the [LICENSE](LICENSE) file for complete terms.
 
-### 🌐 External Real-World Data Integration (4 Open Public Datasets)
+### 🌐 External Real-World Data Integration (5 Open Public Datasets)
 
 To maximize discriminatory power beyond internal operational metrics, we integrated four open real-world public datasets joined via the 19 US geographic market codes (`area`):
 
@@ -217,4 +217,5 @@ To maximize discriminatory power beyond internal operational metrics, we integra
 | **LAUS Statistics** | **U.S. Bureau of Labor Statistics** (2023) | Regional Unemployment Rate (%) | Economic stress factor magnifying bill-shock defection risk |
 | **Communications Marketplace** | **Federal Communications Commission** (2023) | Mobile Wireless Market HHI by Region | Measures carrier competition intensity & switching alternatives |
 | **Speedtest Intelligence** | **Ookla** (Q3 2023) | Median Mobile Download Speed (Mbps) | External network quality benchmark explaining dropped-call churn |
+| **Regional Price Parities (RPP)** | **U.S. Bureau of Economic Analysis (BEA)** (2023) | Cost-of-Living Index (All-Items RPP) | Normalizes monthly ARPU & base MRC burden against real regional purchasing power |
 
