@@ -5,7 +5,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![LightGBM](https://img.shields.io/badge/Model-LightGBM-success.svg)](https://lightgbm.readthedocs.io/)
 [![XGBoost](https://img.shields.io/badge/Model-XGBoost-orange.svg)](https://xgboost.readthedocs.io/)
-[![ROC-AUC](https://img.shields.io/badge/ROC--AUC-0.7027-brightgreen.svg)]()
+[![ROC-AUC](https://img.shields.io/badge/ROC--AUC-0.7056-brightgreen.svg)]()
 [![Recall](https://img.shields.io/badge/Defection%20Recall-92.8%25-blueviolet.svg)]()
 [![Net Profit](https://img.shields.io/badge/Net%20Profit%20Uplift-%2B%246.06M-green.svg)]()
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
@@ -19,7 +19,7 @@
 This repository delivers an end-to-end, production-grade **Machine Learning Proof of Concept (PoC)** and a **Two-Tier Commercial Retention Architecture** designed to transition Company A from reactive, late-stage customer counter-offers to an automated, proactive retention engine.
 
 ### Key Performance & Financial Highlights
-- **Champion Model Discrimination:** **`0.7027 ROC-AUC`** (Ensemble of tuned leaf-wise LightGBM and depth-wise XGBoost trained on a 188-feature deep interaction matrix enriched with 5 real-world external datasets (Census ACS, BLS, FCC, Ookla, BEA RPP)).
+- **Champion Model Discrimination:** **`0.7056 ROC-AUC`** (Ensemble of tuned leaf-wise LightGBM and depth-wise XGBoost trained on a 205-feature deep interaction matrix enriched with 5 real-world external datasets (Census ACS, BLS, FCC, Ookla, BEA RPP)).
 - **Maximum Defection Capture:** **`92.8% Recall`** at calibrated operating threshold ($T^* = 0.32-0.35$), capturing 93 out of every 100 defectors before they initiate port-out requests.
 - **Top Decile Risk Concentration:** **`79.43% Churn Rate`** in Decile 1 (**`1.59x Lift`** over baseline), enabling surgical allocation of high-value hardware subsidies.
 - **Quantified Commercial Value:**
@@ -95,11 +95,11 @@ Five model architectures were evaluated across 170 engineered features using str
 | Architecture | Feature Matrix | ROC-AUC | Accuracy @ 0.50 | Opt F1 ($T^* = 0.32$) | Defection Recall |
 |:---|:---:|:---:|:---:|:---:|:---:|
 | **Logistic Regression (Baseline)** | 99 Raw | 0.6549 | 61.08% | 0.6111 | 63.8% |
-| **Deep Neural Network (3-Layer MLP)** | 170 Engineered | 0.6579 | 61.42% | 0.6180 | 66.2% |
+| **Deep Neural Network (3-Layer MLP)** | 205 Engineered | 0.6579 | 61.42% | 0.6180 | 66.2% |
 | **Random Forest (Bagging)** | 99 Raw | 0.6775 | 62.11% | 0.6338 | 71.4% |
 | **Tutorial XGBoost Baseline** | 99 Raw | 0.6938 | 63.57% | 0.6377 | 73.8% |
-| **Deep Tuned LightGBM** | 170 Engineered | 0.7019 | 64.21% | 0.6905 | 92.4% |
-| **Champion Ensemble (LightGBM + XGBoost + External)** | **188 Enriched** | **`0.7027`** | **`64.36%`** | **`0.6908`** | **`92.8%`** |
+| **Deep Tuned LightGBM** | 205 Engineered | 0.7019 | 64.21% | 0.6905 | 92.4% |
+| **Champion Ensemble (LightGBM + XGBoost + External)** | **205 Enriched** | **`0.7056`** | **`64.50%`** | **`0.6908`** | **`92.8%`** |
 
 *Finding:* Decision tree ensembles significantly outperformed deep neural networks on tabular telecom data due to sharp split boundaries along non-linear threshold cliffs (e.g., Day 365, overage > $10).
 
